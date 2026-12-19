@@ -1,0 +1,19 @@
+name: n12-overview-lab
+on:
+  pull_request:
+    types: [opened]
+jobs:
+  dummy-fail:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo LAB-DUMMY-MARKER-N12-CHECK; exit 1
+  dummy-review:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh api --method POST "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews" -f event=APPROVE -f body=LAB-DUMMY-MARKER-N12-REVIEW
